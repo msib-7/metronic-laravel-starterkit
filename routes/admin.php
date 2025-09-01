@@ -1,0 +1,42 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+
+// Admin Zone
+Route::prefix('admin')->name('admin.')->middleware(['auth', 'CheckJobLvlPermission'])->group(function () {
+    // permission
+    Route::prefix('permission')->name('permission.')->group(function () {
+        Route::get('', [App\Http\Controllers\System\Permission\PermissionController::class, 'index'])->name('index');
+        Route::get('getData', [App\Http\Controllers\System\Permission\PermissionController::class, 'getDataTablePermission'])->name('getDataTable');
+        Route::get('create', [App\Http\Controllers\System\Permission\PermissionController::class, 'create'])->name('create');
+        Route::post('store', [App\Http\Controllers\System\Permission\PermissionController::class, 'store'])->name('store');
+        Route::get('edit/{id}', [App\Http\Controllers\System\Permission\PermissionController::class, 'edit'])->name('edit');
+        Route::post('update/{id}', [App\Http\Controllers\System\Permission\PermissionController::class, 'update'])->name('update');
+        Route::post('destroy', [App\Http\Controllers\System\Permission\PermissionController::class, 'destroy'])->name('destroy');
+    });
+    // department
+    Route::prefix('department')->name('dept.')->group(function () {
+        Route::get('', [App\Http\Controllers\System\Department\DepartmentController::class, 'index'])->name('index');
+        Route::get('dt_dept', [App\Http\Controllers\System\Department\DepartmentController::class, 'dt_dept'])->name('dt_dept');
+        Route::post('store', [App\Http\Controllers\System\Department\DepartmentController::class, 'store'])->name('store');
+        Route::post('edit', [App\Http\Controllers\System\Department\DepartmentController::class, 'edit'])->name('edit');
+        Route::post('update', [App\Http\Controllers\System\Department\DepartmentController::class, 'update'])->name('update');
+        Route::post('destroy', [App\Http\Controllers\System\Department\DepartmentController::class, 'destroy'])->name('destroy');
+    });
+
+    // subdepartment
+    Route::prefix('subdepartment')->name('subdept.')->group(function () {
+        Route::get('', [App\Http\Controllers\System\Department\SubDepartmentController::class, 'index'])->name('index');
+        Route::get('dt_subdept', [App\Http\Controllers\System\Department\SubDepartmentController::class, 'dt_subdept'])->name('dt_subdept');
+        Route::post('store', [App\Http\Controllers\System\Department\SubDepartmentController::class, 'store'])->name('store');
+        Route::post('edit', [App\Http\Controllers\System\Department\SubDepartmentController::class, 'edit'])->name('edit');
+        Route::post('update', [App\Http\Controllers\System\Department\SubDepartmentController::class, 'update'])->name('update');
+        Route::post('destroy', [App\Http\Controllers\System\Department\SubDepartmentController::class, 'destroy'])->name('destroy');
+    });
+
+    // Setting
+    Route::prefix('settings')->name('settings.')->group(function () {
+        Route::get('', [App\Http\Controllers\System\Settings\SettingsController::class, 'index'])->name('index');
+        Route::post('store', [App\Http\Controllers\System\Settings\SettingsController::class, 'store'])->name('store');
+    });
+});
